@@ -744,7 +744,98 @@
         <h2>Meeting prep brief</h2>
         <span class="lesson-tag productive">Productive</span>
       </div>
-      <!-- template content here -->
+      <p class="lesson-sub">Runs before each meeting. Walks you in knowing who you're talking to and what you want out of it.</p>
+
+      <div class="flow">
+        <div class="flow-step sense">
+          <div class="flow-label">Sense</div>
+          <h4>Reads tomorrow's calendar + email history with attendees</h4>
+          <ul>
+            <li>Meeting invites, attached docs</li>
+            <li>Recent email threads with each attendee</li>
+            <li>Quick web search on attendees' companies</li>
+          </ul>
+        </div>
+        <div class="flow-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </div>
+        <div class="flow-step plan">
+          <div class="flow-label">Plan</div>
+          <h4>Synthesizes into a one-pager per meeting</h4>
+          <ul>
+            <li>Who's there + why they care</li>
+            <li>The real agenda (decodes vague titles)</li>
+            <li>Talking points aligned to what I prioritize</li>
+          </ul>
+        </div>
+        <div class="flow-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </div>
+        <div class="flow-step act">
+          <div class="flow-label">Act</div>
+          <h4>Delivers briefings in the format I want</h4>
+          <ul>
+            <li>One-pager per meeting, emailed or shown in chat</li>
+            <li>Flags open threads to close</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tools-row">
+        <span class="tools-label">Tools</span>
+        <span class="tool-pill">Google Calendar</span>
+        <span class="tool-pill">Gmail</span>
+        <span class="tool-pill">Web search</span>
+        <span class="tool-pill">Claude</span>
+      </div>
+
+      <div class="form-card">
+        <div class="form-card-label">About you</div>
+        <div class="field">
+          <label class="field-label" for="meeting-prep-name">Your name <span class="required-mark">*</span></label>
+          <input type="text" id="meeting-prep-name" data-template="meeting-prep" data-token="name" placeholder="e.g. Sarah">
+        </div>
+        <div class="field">
+          <label class="field-label" for="meeting-prep-role">Your role</label>
+          <input type="text" id="meeting-prep-role" data-template="meeting-prep" data-token="role" placeholder="Head of Ops at a Series B startup">
+        </div>
+        <div class="field">
+          <label class="field-label" for="meeting-prep-priorities">What you most want out of meetings <span class="required-mark">*</span></label>
+          <textarea id="meeting-prep-priorities" data-template="meeting-prep" data-token="priorities" rows="3" placeholder="knowing what each person cares about, having a clear ask, anticipating pushback, understanding where we actually disagree"></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label" for="meeting-prep-meeting-types">The kinds of meetings you're usually in</label>
+          <textarea id="meeting-prep-meeting-types" data-template="meeting-prep" data-token="meeting_types" rows="2" placeholder="1:1s with my team, external sales calls, cross-functional planning, board updates"></textarea>
+        </div>
+      </div>
+
+      <div class="agent-prompt">
+        <div class="agent-prompt-label">Your spec prompt</div>
+        <div class="prompt">
+          <div class="prompt-header">
+            <span class="prompt-dest for-claude-code">
+              <span class="dest-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 8 10 12 6 16"/>
+                  <line x1="13" y1="17" x2="18" y2="17"/>
+                </svg>
+              </span>
+              <span class="dest-label">Paste into Claude Code</span>
+            </span>
+            <button class="copy-btn" type="button" data-copy-for="meeting-prep" disabled>Copy</button>
+          </div>
+          <div class="prompt-body" id="meeting-prep-prompt"></div>
+        </div>
+      </div>
+
+      <div class="make-yours">
+        <div class="make-yours-label">Make it yours</div>
+        <ul>
+          <li><strong>"Prep me for the week every Sunday night"</strong> — batch mode</li>
+          <li><strong>"Draft my opening line for cold meetings"</strong> — add a one-sentence intro per brief</li>
+          <li><strong>"Flag when I'm underprepared"</strong> — if a meeting has no context available, say so rather than invent</li>
+        </ul>
+      </div>
     </section>
 
     <!-- TEMPLATE 2 -->
@@ -820,7 +911,161 @@
   </div>
 
   <script>
-    // Template JS goes here.
+    // ---- Utilities ----
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // ---- Template definitions ----
+    // Each entry: required[], fieldLabels{}, tokens{token: placeholderText}, text
+    // Templates 2–5 added in subsequent steps.
+    const TEMPLATES = {
+      'meeting-prep': {
+        required: ['name', 'priorities'],
+        fieldLabels: {
+          name: 'your name',
+          priorities: 'what you want from meetings'
+        },
+        tokens: {
+          name:          '[your name]',
+          role:          '[your role]',
+          priorities:    '[what you most want out of meetings]',
+          meeting_types: '[kinds of meetings you\'re usually in]'
+        },
+        text:
+`I want to build an agent that preps me before meetings so I walk in ready.
+
+About me:
+- Name: {name}
+- Role: {role}
+- What I most want out of meetings: {priorities}
+- Kinds of meetings I'm usually in: {meeting_types}
+
+How it should work:
+- Before each meeting (or on demand for tomorrow or the week ahead), pull the meeting invite, any linked docs, and recent email threads with attendees
+- Do a quick web search on the people and company where useful
+- Produce a one-pager per meeting with: who's there and what they care about, what the meeting is actually about (decode vague titles), 3 talking points aligned to what I prioritize, and any open threads I should close
+- Keep it crisp. Skimmable bullets, no filler.
+
+Can you start by writing a spec I can feed into a coding agent to build this? Be super clear and specific about how every piece of it will work.`
+      }
+      // Templates 2–5 entries go here
+    };
+
+    // ---- Core render + copy-button logic ----
+    function renderPromptBody(id) {
+      const tpl = TEMPLATES[id];
+      if (!tpl) return;
+      const body = document.getElementById(id + '-prompt');
+      if (!body) return;
+
+      // Collect current field values
+      const values = {};
+      Object.keys(tpl.tokens).forEach(token => {
+        const el = document.querySelector(`[data-template="${id}"][data-token="${token}"]`);
+        values[token] = el ? el.value.trim() : '';
+      });
+
+      // Split template text on {token} markers and build HTML
+      const tokenKeys = Object.keys(tpl.tokens);
+      const pattern = new RegExp('(' + tokenKeys.map(t => '\\{' + t + '\\}').join('|') + ')', 'g');
+      const parts = tpl.text.split(pattern);
+      let html = '';
+      parts.forEach(part => {
+        const m = part.match(/^\{(.+)\}$/);
+        if (m) {
+          const token = m[1];
+          const val = values[token];
+          if (val) {
+            html += '<span class="placeholder filled">' + escapeHtml(val) + '</span>';
+          } else {
+            html += '<span class="placeholder">' + escapeHtml(tpl.tokens[token]) + '</span>';
+          }
+        } else {
+          html += escapeHtml(part);
+        }
+      });
+
+      body.innerHTML = html;
+      updateCopyButton(id);
+    }
+
+    function updateCopyButton(id) {
+      const tpl = TEMPLATES[id];
+      const btn = document.querySelector('[data-copy-for="' + id + '"]');
+      if (!btn || !tpl) return;
+
+      const missing = tpl.required.filter(token => {
+        const el = document.querySelector(`[data-template="${id}"][data-token="${token}"]`);
+        return !el || !el.value.trim();
+      });
+
+      btn.disabled = missing.length > 0;
+      btn.title = missing.length > 0
+        ? 'Fill in ' + missing.map(t => tpl.fieldLabels[t] || t).join(' and ') + ' first'
+        : '';
+    }
+
+    // ---- Per-template init (restore localStorage, wire listeners) ----
+    function initTemplate(id) {
+      const tpl = TEMPLATES[id];
+      if (!tpl) return;
+
+      Object.keys(tpl.tokens).forEach(token => {
+        const key = 'byoa-' + id + '-' + token;
+        const el = document.querySelector(`[data-template="${id}"][data-token="${token}"]`);
+        if (!el) return;
+
+        // Restore saved value
+        try {
+          const saved = localStorage.getItem(key);
+          if (saved) el.value = saved;
+        } catch (e) {}
+
+        // Save + re-render on every keystroke
+        el.addEventListener('input', () => {
+          try { localStorage.setItem(key, el.value); } catch (e) {}
+          renderPromptBody(id);
+        });
+      });
+
+      renderPromptBody(id);
+    }
+
+    // ---- Copy button (event-delegated) ----
+    document.addEventListener('click', async (e) => {
+      const btn = e.target.closest('.copy-btn');
+      if (!btn || btn.disabled) return;
+      const id = btn.dataset.copyFor;
+      const body = document.getElementById(id + '-prompt');
+      if (!body) return;
+      const text = body.innerText;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      const orig = btn.textContent;
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = orig;
+        btn.classList.remove('copied');
+      }, 1500);
+    });
+
+    // ---- Bootstrap ----
+    initTemplate('meeting-prep');
+    // initTemplate calls for templates 2–5 added in subsequent steps
   </script>
 </body>
 </html>
