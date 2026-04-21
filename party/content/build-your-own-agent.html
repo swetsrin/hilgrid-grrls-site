@@ -1050,7 +1050,103 @@
         <h2>Weekend vibe planner</h2>
         <span class="lesson-tag fun">Fun</span>
       </div>
-      <!-- template content here -->
+      <p class="lesson-sub">You tell it your mood. It plans a perfect Saturday or Sunday based on your city, your budget, and who you're with.</p>
+
+      <div class="flow">
+        <div class="flow-step sense">
+          <div class="flow-label">Sense</div>
+          <h4>Your mood, your city, your calendar</h4>
+          <ul>
+            <li>What mood you're in ("low-key," "big night," "alone-time")</li>
+            <li>Weather + what's on your calendar</li>
+            <li>Events, spots, restaurants in your city</li>
+          </ul>
+        </div>
+        <div class="flow-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </div>
+        <div class="flow-step plan">
+          <div class="flow-label">Plan</div>
+          <h4>Builds a 3-part day that fits</h4>
+          <ul>
+            <li>Something for morning</li>
+            <li>Something for afternoon</li>
+            <li>Something for evening</li>
+          </ul>
+        </div>
+        <div class="flow-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </div>
+        <div class="flow-step act">
+          <div class="flow-label">Act</div>
+          <h4>Gives you a real plan with real places</h4>
+          <ul>
+            <li>Specific spots with addresses or links</li>
+            <li>Timing that works around what's already booked</li>
+            <li>Flags if something's a splurge</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tools-row">
+        <span class="tools-label">Tools</span>
+        <span class="tool-pill">Google Calendar</span>
+        <span class="tool-pill">Weather</span>
+        <span class="tool-pill">Web search</span>
+        <span class="tool-pill">Claude</span>
+      </div>
+
+      <div class="form-card">
+        <div class="form-card-label">About you</div>
+        <div class="field">
+          <label class="field-label" for="weekend-planner-name">Your name <span class="required-mark">*</span></label>
+          <input type="text" id="weekend-planner-name" data-template="weekend-planner" data-token="name" placeholder="e.g. Sarah">
+        </div>
+        <div class="field">
+          <label class="field-label" for="weekend-planner-city">Your city <span class="required-mark">*</span></label>
+          <input type="text" id="weekend-planner-city" data-template="weekend-planner" data-token="city" placeholder="e.g. Chicago">
+        </div>
+        <div class="field">
+          <label class="field-label" for="weekend-planner-vibes">Weekend vibes you love</label>
+          <textarea id="weekend-planner-vibes" data-template="weekend-planner" data-token="vibes" rows="3" placeholder="slow mornings with espresso, vintage shopping, long walks, natural wine bars, live music I can dance at"></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label" for="weekend-planner-company">Who you usually weekend with</label>
+          <input type="text" id="weekend-planner-company" data-template="weekend-planner" data-token="company" placeholder="solo mostly, sometimes my partner, sometimes 1–2 close friends">
+        </div>
+        <div class="field">
+          <label class="field-label" for="weekend-planner-budget">Typical budget for a weekend day</label>
+          <input type="text" id="weekend-planner-budget" data-template="weekend-planner" data-token="budget" placeholder="$50–100 for solo days, splurge up to $200 for special ones">
+        </div>
+      </div>
+
+      <div class="agent-prompt">
+        <div class="agent-prompt-label">Your spec prompt</div>
+        <div class="prompt">
+          <div class="prompt-header">
+            <span class="prompt-dest for-claude-code">
+              <span class="dest-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 8 10 12 6 16"/>
+                  <line x1="13" y1="17" x2="18" y2="17"/>
+                </svg>
+              </span>
+              <span class="dest-label">Paste into Claude Code</span>
+            </span>
+            <button class="copy-btn" type="button" data-copy-for="weekend-planner" disabled>Copy</button>
+          </div>
+          <div class="prompt-body" id="weekend-planner-prompt"></div>
+        </div>
+      </div>
+
+      <div class="make-yours">
+        <div class="make-yours-label">Make it yours</div>
+        <ul>
+          <li><strong>"Don't repeat places I went last weekend"</strong> — track history</li>
+          <li><strong>"Weekend for two"</strong> — when my partner's in town, swap the vibes accordingly</li>
+          <li><strong>"Include one new thing I've never tried"</strong> — push me out of my rotation</li>
+        </ul>
+      </div>
     </section>
 
     <!-- TEMPLATE 5 -->
@@ -1060,7 +1156,96 @@
         <h2>Thoughtful gifter</h2>
         <span class="lesson-tag fun">Fun</span>
       </div>
-      <!-- template content here -->
+      <p class="lesson-sub">Runs weekly. Sees what's coming up, remembers who your people are, and gives you real ideas in time to actually ship them.</p>
+
+      <div class="flow">
+        <div class="flow-step sense">
+          <div class="flow-label">Sense</div>
+          <h4>Your calendar + what you know about your people</h4>
+          <ul>
+            <li>Birthdays, anniversaries, occasions in the next 30 days</li>
+            <li>A notes doc with each person's vibe</li>
+          </ul>
+        </div>
+        <div class="flow-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </div>
+        <div class="flow-step plan">
+          <div class="flow-label">Plan</div>
+          <h4>Matches people to ideas</h4>
+          <ul>
+            <li>Specific gifts at different price points</li>
+            <li>Accounts for shipping time</li>
+          </ul>
+        </div>
+        <div class="flow-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </div>
+        <div class="flow-step act">
+          <div class="flow-label">Act</div>
+          <h4>Tells you what to get and when to order</h4>
+          <ul>
+            <li>2–3 ideas per occasion with links</li>
+            <li>Flags anything that needs to be ordered or reserved in advance</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tools-row">
+        <span class="tools-label">Tools</span>
+        <span class="tool-pill">Google Calendar</span>
+        <span class="tool-pill">Google Docs (or Notion)</span>
+        <span class="tool-pill">Web search</span>
+        <span class="tool-pill">Claude</span>
+      </div>
+
+      <div class="form-card">
+        <div class="form-card-label">About you</div>
+        <div class="field">
+          <label class="field-label" for="thoughtful-gifter-name">Your name <span class="required-mark">*</span></label>
+          <input type="text" id="thoughtful-gifter-name" data-template="thoughtful-gifter" data-token="name" placeholder="e.g. Sarah">
+        </div>
+        <div class="field">
+          <label class="field-label" for="thoughtful-gifter-people">The people you buy gifts for most often <span class="required-mark">*</span></label>
+          <textarea id="thoughtful-gifter-people" data-template="thoughtful-gifter" data-token="people" rows="4" placeholder="mom — loves gardening, sentimental, reads literary fiction; sister Emma — minimalist, into skincare, early 30s; best friend Jess — foodie, loves cocktails, tiny NYC apartment"></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label" for="thoughtful-gifter-style">Your gifting style</label>
+          <input type="text" id="thoughtful-gifter-style" data-template="thoughtful-gifter" data-token="style" placeholder="small thoughtful things that show I was paying attention">
+        </div>
+        <div class="field">
+          <label class="field-label" for="thoughtful-gifter-budget">Typical budget per gift</label>
+          <input type="text" id="thoughtful-gifter-budget" data-template="thoughtful-gifter" data-token="budget" placeholder="$30–75 usually, up to $150 for milestone occasions">
+        </div>
+      </div>
+
+      <div class="agent-prompt">
+        <div class="agent-prompt-label">Your spec prompt</div>
+        <div class="prompt">
+          <div class="prompt-header">
+            <span class="prompt-dest for-claude-code">
+              <span class="dest-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 8 10 12 6 16"/>
+                  <line x1="13" y1="17" x2="18" y2="17"/>
+                </svg>
+              </span>
+              <span class="dest-label">Paste into Claude Code</span>
+            </span>
+            <button class="copy-btn" type="button" data-copy-for="thoughtful-gifter" disabled>Copy</button>
+          </div>
+          <div class="prompt-body" id="thoughtful-gifter-prompt"></div>
+        </div>
+      </div>
+
+      <div class="make-yours">
+        <div class="make-yours-label">Make it yours</div>
+        <ul>
+          <li><strong>"Remember what I've already given"</strong> — avoid repeats</li>
+          <li><strong>"Track what landed"</strong> — learn from feedback over time</li>
+          <li><strong>"Group gifts for my team"</strong> — handle one-to-many scenarios</li>
+        </ul>
+      </div>
     </section>
 
     <!-- What happens next -->
@@ -1203,7 +1388,71 @@ How it should work:
 
 Can you start by writing a spec I can feed into a coding agent to build this? Be super clear and specific about how every piece of it will work.`
       }
-      // Templates 4–5 entries go here
+      ,
+      'weekend-planner': {
+        required: ['name', 'city'],
+        fieldLabels: {
+          name: 'your name',
+          city: 'your city'
+        },
+        tokens: {
+          name:    '[your name]',
+          city:    '[your city]',
+          vibes:   '[weekend vibes you love]',
+          company: '[who you usually weekend with]',
+          budget:  '[your typical budget]'
+        },
+        text:
+`I want to build an agent that plans a weekend day for me based on my mood and what's happening in my city.
+
+About me:
+- Name: {name}
+- City: {city}
+- Weekend vibes I love: {vibes}
+- Usual company: {company}
+- Typical budget: {budget}
+
+How it should work:
+- When I tell it my mood and which day I'm planning, check my calendar for what's already booked, and the weather for {city}
+- Propose a 3-part plan (morning, afternoon, evening) that matches my mood
+- Use real places — name them, include addresses or links
+- Keep it within my usual budget; flag if something's a splurge
+- Speak like a fun friend who actually knows the city — specific, confident, never generic
+
+Can you start by writing a spec I can feed into a coding agent to build this? Be super clear and specific about how every piece of it will work.`
+      },
+
+      'thoughtful-gifter': {
+        required: ['name', 'people'],
+        fieldLabels: {
+          name:   'your name',
+          people: 'the people you buy for'
+        },
+        tokens: {
+          name:   '[your name]',
+          people: '[the people you buy for and what they\'re like]',
+          style:  '[your gifting style]',
+          budget: '[your typical budget per gift]'
+        },
+        text:
+`I want to build an agent that helps me show up with thoughtful gifts on time.
+
+About me:
+- Name: {name}
+- People I buy for and what they're like: {people}
+- My gifting style: {style}
+- Typical budget: {budget}
+
+How it should work:
+- Every week, check my calendar for birthdays, anniversaries, and occasions in the next 30 days
+- For each occasion, suggest 2–3 specific gift ideas tailored to that person using what I've told you about them
+- Include real links where I can buy them
+- Flag anything that needs to ship or be reserved in advance
+- When I ask about a specific person ad-hoc, reference what you know about them and give 3 ideas at different price points
+- Be warm but decisive. Help me show up — don't make me do the work.
+
+Can you start by writing a spec I can feed into a coding agent to build this? Be super clear and specific about how every piece of it will work.`
+      }
     };
 
     // ---- Core render + copy-button logic ----
@@ -1317,7 +1566,8 @@ Can you start by writing a spec I can feed into a coding agent to build this? Be
     initTemplate('meeting-prep');
     initTemplate('morning-stylist');
     initTemplate('friday-wrap-up');
-    // initTemplate calls for templates 4–5 added in subsequent steps
+    initTemplate('weekend-planner');
+    initTemplate('thoughtful-gifter');
   </script>
 </body>
 </html>
