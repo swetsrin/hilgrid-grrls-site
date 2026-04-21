@@ -845,7 +845,101 @@
         <h2>Morning stylist</h2>
         <span class="lesson-tag fun">Fun</span>
       </div>
-      <!-- template content here -->
+      <p class="lesson-sub">Runs every morning. Tells you what to wear based on the weather and your day — using pieces you actually own.</p>
+
+      <div class="flow">
+        <div class="flow-step sense">
+          <div class="flow-label">Sense</div>
+          <h4>Weather + calendar + your closet</h4>
+          <ul>
+            <li>Today's weather in your city</li>
+            <li>Calendar (WFH vs. client meeting vs. evening plans)</li>
+            <li>The pieces you own, style vibe, what you don't wear</li>
+          </ul>
+        </div>
+        <div class="flow-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </div>
+        <div class="flow-step plan">
+          <div class="flow-label">Plan</div>
+          <h4>Builds ONE outfit for the day</h4>
+          <ul>
+            <li>Matches the weather</li>
+            <li>Matches the day's tone</li>
+            <li>Only uses pieces on your list</li>
+          </ul>
+        </div>
+        <div class="flow-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </div>
+        <div class="flow-step act">
+          <div class="flow-label">Act</div>
+          <h4>Tells you what to wear — and what to grab</h4>
+          <ul>
+            <li>One specific outfit with reasoning</li>
+            <li>Flags anything to bring (umbrella, extra layer, shoe swap)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tools-row">
+        <span class="tools-label">Tools</span>
+        <span class="tool-pill">Weather</span>
+        <span class="tool-pill">Google Calendar</span>
+        <span class="tool-pill">Claude</span>
+      </div>
+
+      <div class="form-card">
+        <div class="form-card-label">About you</div>
+        <div class="field">
+          <label class="field-label" for="morning-stylist-name">Your name <span class="required-mark">*</span></label>
+          <input type="text" id="morning-stylist-name" data-template="morning-stylist" data-token="name" placeholder="e.g. Sarah">
+        </div>
+        <div class="field">
+          <label class="field-label" for="morning-stylist-city">Your city <span class="required-mark">*</span></label>
+          <input type="text" id="morning-stylist-city" data-template="morning-stylist" data-token="city" placeholder="e.g. New York">
+        </div>
+        <div class="field">
+          <label class="field-label" for="morning-stylist-vibe">Your style vibe in one sentence</label>
+          <input type="text" id="morning-stylist-vibe" data-template="morning-stylist" data-token="vibe" placeholder="classic with a feminine edge">
+        </div>
+        <div class="field">
+          <label class="field-label" for="morning-stylist-pieces">Pieces you actually own and wear <span class="required-mark">*</span></label>
+          <textarea id="morning-stylist-pieces" data-template="morning-stylist" data-token="pieces" rows="3" placeholder="white button-down, black wide-leg trousers, cream cashmere sweater, dark-wash jeans, trench coat, white sneakers, black loafers, gold hoops, silk scarf, leather tote"></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label" for="morning-stylist-avoid">What you don't wear</label>
+          <textarea id="morning-stylist-avoid" data-template="morning-stylist" data-token="avoid" rows="2" placeholder="anything too tight, heels over 2 inches, bright prints"></textarea>
+        </div>
+      </div>
+
+      <div class="agent-prompt">
+        <div class="agent-prompt-label">Your spec prompt</div>
+        <div class="prompt">
+          <div class="prompt-header">
+            <span class="prompt-dest for-claude-code">
+              <span class="dest-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 8 10 12 6 16"/>
+                  <line x1="13" y1="17" x2="18" y2="17"/>
+                </svg>
+              </span>
+              <span class="dest-label">Paste into Claude Code</span>
+            </span>
+            <button class="copy-btn" type="button" data-copy-for="morning-stylist" disabled>Copy</button>
+          </div>
+          <div class="prompt-body" id="morning-stylist-prompt"></div>
+        </div>
+      </div>
+
+      <div class="make-yours">
+        <div class="make-yours-label">Make it yours</div>
+        <ul>
+          <li><strong>"Don't repeat outfits within 5 days"</strong> — track what it recommended</li>
+          <li><strong>"Plan my whole week on Sundays"</strong> — batch 5 outfits at once</li>
+          <li><strong>"Factor in laundry"</strong> — a rotating list of what's currently unavailable</li>
+        </ul>
+      </div>
     </section>
 
     <!-- TEMPLATE 3 -->
@@ -855,7 +949,98 @@
         <h2>Friday wrap-up</h2>
         <span class="lesson-tag productive">Productive</span>
       </div>
-      <!-- template content here -->
+      <p class="lesson-sub">Runs Friday afternoon. You review a weekly recap instead of writing one from scratch.</p>
+
+      <div class="flow">
+        <div class="flow-step sense">
+          <div class="flow-label">Sense</div>
+          <h4>This week's calendar and sent email</h4>
+          <ul>
+            <li>Meetings you attended</li>
+            <li>What you sent and to whom</li>
+            <li>Projects referenced</li>
+          </ul>
+        </div>
+        <div class="flow-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </div>
+        <div class="flow-step plan">
+          <div class="flow-label">Plan</div>
+          <h4>Organizes it into sections you care about</h4>
+          <ul>
+            <li>What you shipped</li>
+            <li>What's still in motion</li>
+            <li>What's unresolved</li>
+            <li>Who you owe something to</li>
+          </ul>
+        </div>
+        <div class="flow-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </div>
+        <div class="flow-step act">
+          <div class="flow-label">Act</div>
+          <h4>Drafts a recap in your format</h4>
+          <ul>
+            <li>Doc or message, ready for you to edit</li>
+            <li>Flags suggested priorities for next week</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tools-row">
+        <span class="tools-label">Tools</span>
+        <span class="tool-pill">Google Calendar</span>
+        <span class="tool-pill">Gmail</span>
+        <span class="tool-pill">Claude</span>
+      </div>
+
+      <div class="form-card">
+        <div class="form-card-label">About you</div>
+        <div class="field">
+          <label class="field-label" for="friday-wrap-up-name">Your name <span class="required-mark">*</span></label>
+          <input type="text" id="friday-wrap-up-name" data-template="friday-wrap-up" data-token="name" placeholder="e.g. Sarah">
+        </div>
+        <div class="field">
+          <label class="field-label" for="friday-wrap-up-role">Your role</label>
+          <input type="text" id="friday-wrap-up-role" data-template="friday-wrap-up" data-token="role" placeholder="Director of Marketing">
+        </div>
+        <div class="field">
+          <label class="field-label" for="friday-wrap-up-audience">Who reads this</label>
+          <input type="text" id="friday-wrap-up-audience" data-template="friday-wrap-up" data-token="audience" placeholder="just me for reflection — but eventually my manager">
+        </div>
+        <div class="field">
+          <label class="field-label" for="friday-wrap-up-focus">What matters most to you week over week <span class="required-mark">*</span></label>
+          <textarea id="friday-wrap-up-focus" data-template="friday-wrap-up" data-token="focus" rows="3" placeholder="what I shipped, decisions I made, people I owe a follow-up, things that drained me, wins worth naming"></textarea>
+        </div>
+      </div>
+
+      <div class="agent-prompt">
+        <div class="agent-prompt-label">Your spec prompt</div>
+        <div class="prompt">
+          <div class="prompt-header">
+            <span class="prompt-dest for-claude-code">
+              <span class="dest-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 8 10 12 6 16"/>
+                  <line x1="13" y1="17" x2="18" y2="17"/>
+                </svg>
+              </span>
+              <span class="dest-label">Paste into Claude Code</span>
+            </span>
+            <button class="copy-btn" type="button" data-copy-for="friday-wrap-up" disabled>Copy</button>
+          </div>
+          <div class="prompt-body" id="friday-wrap-up-prompt"></div>
+        </div>
+      </div>
+
+      <div class="make-yours">
+        <div class="make-yours-label">Make it yours</div>
+        <ul>
+          <li><strong>"Post it to Slack when I approve"</strong> — add a review step then send</li>
+          <li><strong>"Track my top 3 priorities each week"</strong> — week-over-week continuity</li>
+          <li><strong>"Compare to last week"</strong> — trends and repeating blockers</li>
+        </ul>
+      </div>
     </section>
 
     <!-- TEMPLATE 4 -->
@@ -953,7 +1138,72 @@ How it should work:
 
 Can you start by writing a spec I can feed into a coding agent to build this? Be super clear and specific about how every piece of it will work.`
       }
-      // Templates 2–5 entries go here
+      ,
+      'morning-stylist': {
+        required: ['name', 'city', 'pieces'],
+        fieldLabels: {
+          name:   'your name',
+          city:   'your city',
+          pieces: 'pieces you own and wear'
+        },
+        tokens: {
+          name:   '[your name]',
+          city:   '[your city]',
+          vibe:   '[your style vibe]',
+          pieces: '[pieces you own and wear]',
+          avoid:  '[what you don\'t wear]'
+        },
+        text:
+`I want to build an agent that tells me what to wear every morning based on the weather and my calendar, using pieces I actually own.
+
+About me:
+- Name: {name}
+- City: {city}
+- Style vibe: {vibe}
+- Pieces I own and wear: {pieces}
+- What I don't wear: {avoid}
+
+How it should work:
+- Every morning, check the weather in {city} and look at my calendar for today's vibe (WFH, in-office, evening plans, etc.)
+- Suggest ONE outfit using only pieces from my list
+- Explain why in one line, connecting the choice to the weather and the day
+- Flag anything I should grab on my way out (umbrella, extra layer, swap shoes for later)
+- Talk to me like a chic friend who has opinions — decisive, never "you could try..."
+
+Can you start by writing a spec I can feed into a coding agent to build this? Be super clear and specific about how every piece of it will work.`
+      },
+
+      'friday-wrap-up': {
+        required: ['name', 'focus'],
+        fieldLabels: {
+          name:  'your name',
+          focus: 'what matters to you week over week'
+        },
+        tokens: {
+          name:     '[your name]',
+          role:     '[your role]',
+          audience: '[who reads this]',
+          focus:    '[what matters to you week over week]'
+        },
+        text:
+`I want to build an agent that writes my Friday wrap-up so I don't have to.
+
+About me:
+- Name: {name}
+- Role: {role}
+- Who reads this: {audience}
+- What matters to me week over week: {focus}
+
+How it should work:
+- Every Friday afternoon, pull this week's calendar and sent email
+- Organize what happened into sections aligned with what I track
+- Flag outstanding threads — people I owe, decisions pending, follow-ups
+- Suggest 1–3 priorities for next week based on what's unresolved
+- Keep the tone honest. If it was a rough week, capture it cleanly — don't spin
+
+Can you start by writing a spec I can feed into a coding agent to build this? Be super clear and specific about how every piece of it will work.`
+      }
+      // Templates 4–5 entries go here
     };
 
     // ---- Core render + copy-button logic ----
@@ -1065,7 +1315,9 @@ Can you start by writing a spec I can feed into a coding agent to build this? Be
 
     // ---- Bootstrap ----
     initTemplate('meeting-prep');
-    // initTemplate calls for templates 2–5 added in subsequent steps
+    initTemplate('morning-stylist');
+    initTemplate('friday-wrap-up');
+    // initTemplate calls for templates 4–5 added in subsequent steps
   </script>
 </body>
 </html>
