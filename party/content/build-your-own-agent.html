@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../images/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/favicon-180.png">
+  <title>Build your own agent — Grrls in the Loop</title>
+  <meta name="description" content="Pick one of five templates and build your own Claude Code agent in 2.5 hours. A hackathon module from the Grrls in the Loop workshop.">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://grrlsintheloop.ai/party/content/build-your-own-agent.html">
+  <meta property="og:title" content="Build your own agent">
+  <meta property="og:description" content="Pick one of five templates and build your own Claude Code agent in 2.5 hours.">
+  <meta property="og:image" content="https://grrlsintheloop.ai/images/Grrls_03_yellow.png">
+  <meta property="og:image:alt" content="Illustration of three figures celebrating together">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Build your own agent">
+  <meta name="twitter:description" content="Pick one of five templates and build your own Claude Code agent in 2.5 hours.">
+  <meta name="twitter:image" content="https://grrlsintheloop.ai/images/Grrls_03_yellow.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #A8D8EA;
+      --blue-light: #d6eef7;
+      --mint: #A8E6CE;
+      --mint-light: #d8f5e7;
+      --coral: #F08080;
+      --coral-light: #fce4e4;
+      --yellow: #E8C840;
+      --yellow-light: #faf0c8;
+      --black: #1a1a1a;
+      --grey: #6b6b6b;
+      --light-grey: #f7f7f5;
+      --white: #ffffff;
+      --claude-orange: #c96442;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      color: var(--black);
+      background: var(--blue-light);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding: 48px 24px 96px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--white);
+      border-radius: 24px;
+      padding: 64px 56px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+    }
+
+    .back-link {
+      display: inline-block;
+      color: var(--grey);
+      font-size: 14px;
+      text-decoration: none;
+      margin-bottom: 32px;
+      transition: color 0.2s ease;
+    }
+    .back-link:hover { color: var(--black); }
+
+    .eyebrow {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      line-height: 1.15;
+    }
+
+    .intro {
+      font-size: 18px;
+      color: var(--grey);
+      margin-bottom: 40px;
+    }
+
+    /* ---- How this works ---- */
+    .how-it-works {
+      background: var(--light-grey);
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 32px;
+    }
+    .how-it-works-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 16px;
+    }
+    .how-it-works ol {
+      list-style: none;
+      counter-reset: how;
+      margin: 0;
+      padding: 0;
+    }
+    .how-it-works ol li {
+      counter-increment: how;
+      padding: 10px 0 10px 44px;
+      position: relative;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--black);
+    }
+    .how-it-works ol li::before {
+      content: counter(how);
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--white);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ---- TOC ---- */
+    .toc {
+      background: var(--light-grey);
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin-bottom: 56px;
+    }
+    .toc-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 12px;
+    }
+    .toc ol {
+      list-style: none;
+      counter-reset: toc;
+    }
+    .toc ol li {
+      counter-increment: toc;
+      padding: 6px 0;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .toc ol li::before {
+      content: counter(toc) ". ";
+      color: var(--grey);
+      font-weight: 600;
+    }
+    .toc ol li a {
+      color: var(--black);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+    .toc ol li a:hover {
+      border-bottom-color: var(--yellow);
+    }
+    .toc-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 100px;
+    }
+    .toc-tag.productive {
+      background: var(--mint-light);
+      color: #2e7d58;
+    }
+    .toc-tag.fun {
+      background: var(--yellow-light);
+      color: #8a6f1c;
+    }
+
+    /* ---- Lesson / template section ---- */
+    .lesson {
+      border-top: 1px solid var(--light-grey);
+      padding-top: 56px;
+      margin-top: 56px;
+    }
+    .lesson:first-of-type {
+      border-top: none;
+      padding-top: 0;
+      margin-top: 0;
+    }
+
+    .lesson-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--blue-light);
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .lesson-title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .lesson h2 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    .lesson-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 100px;
+    }
+    .lesson-tag.productive {
+      background: var(--mint-light);
+      color: #2e7d58;
+    }
+    .lesson-tag.fun {
+      background: var(--yellow-light);
+      color: #8a6f1c;
+    }
+
+    .lesson-sub {
+      font-size: 15px;
+      color: var(--grey);
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+
+    .lesson p {
+      font-size: 16px;
+      margin-bottom: 16px;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-top: 32px;
+      margin-bottom: 12px;
+    }
+
+    /* ---- Flow diagram (verbatim from agent-use-cases.html) ---- */
+    .flow {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      gap: 0;
+      align-items: stretch;
+      margin: 16px 0 28px;
+    }
+    .flow-step {
+      border-radius: 16px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+    }
+    .flow-step.sense { background: var(--blue-light); }
+    .flow-step.plan { background: var(--yellow-light); }
+    .flow-step.act { background: var(--mint-light); }
+
+    .flow-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .flow-step.sense .flow-label { color: #3a7a96; }
+    .flow-step.plan .flow-label { color: #8a6f1c; }
+    .flow-step.act .flow-label { color: #2e7d58; }
+
+    .flow-step h4 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .flow-step ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .flow-step ul li {
+      font-size: 13px;
+      line-height: 1.5;
+      padding: 3px 0 3px 14px;
+      position: relative;
+      color: var(--black);
+    }
+    .flow-step ul li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.35;
+    }
+
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      color: var(--grey);
+      font-size: 20px;
+      font-weight: 300;
+    }
+    .flow-arrow svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    @media (max-width: 720px) {
+      .flow {
+        grid-template-columns: 1fr;
+      }
+      .flow-arrow {
+        width: 100%;
+        padding: 8px 0;
+      }
+      .flow-arrow svg {
+        transform: rotate(90deg);
+      }
+    }
+
+    /* ---- Tools row (verbatim from agent-use-cases.html) ---- */
+    .tools-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      align-items: center;
+    }
+    .tools-row .tools-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-right: 4px;
+    }
+    .tool-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      background: var(--light-grey);
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--black);
+    }
+
+    /* ---- Form card + fields ---- */
+    .form-card {
+      background: var(--mint-light);
+      border-radius: 20px;
+      padding: 24px 28px;
+      margin: 24px 0 20px 0;
+    }
+    .form-card-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #2e7d58;
+      margin-bottom: 10px;
+    }
+    .field {
+      margin-bottom: 16px;
+    }
+    .field:last-child {
+      margin-bottom: 0;
+    }
+    .field-label {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--black);
+    }
+    .field-label .required-mark {
+      color: var(--coral);
+      font-weight: 700;
+      margin-left: 2px;
+    }
+    .field-hint {
+      font-size: 13px;
+      color: var(--grey);
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+    .field input[type="text"],
+    .field textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 15px;
+      line-height: 1.5;
+      padding: 12px 14px;
+      border: 1px solid rgba(0,0,0,0.12);
+      border-radius: 10px;
+      background: var(--white);
+      color: var(--black);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .field textarea {
+      resize: vertical;
+      min-height: 72px;
+    }
+    .field input[type="text"]:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--mint);
+      box-shadow: 0 0 0 3px rgba(168, 230, 206, 0.4);
+    }
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: #aaa;
+    }
+    .save-indicator {
+      font-size: 12px;
+      color: var(--grey);
+      margin-top: 8px;
+      height: 16px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .save-indicator.visible { opacity: 1; }
+
+    /* ---- Spec prompt block ---- */
+    .agent-prompt {
+      margin-top: 20px;
+    }
+    .agent-prompt-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 10px;
+    }
+    .prompt {
+      background: var(--white);
+      border-radius: 12px;
+      border: 1px solid rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+    .prompt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      background: rgba(0,0,0,0.02);
+    }
+    .prompt-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--grey);
+    }
+
+    /* ---- Paste-into destination badge ---- */
+    .prompt-dest {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .prompt-dest .dest-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .prompt-dest .dest-icon svg {
+      width: 11px;
+      height: 11px;
+    }
+    .prompt-dest.for-claude-code .dest-icon {
+      background: var(--claude-orange);
+      color: var(--white);
+    }
+    .prompt-dest.for-claude-code .dest-label {
+      color: var(--claude-orange);
+    }
+
+    .copy-btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--black);
+      color: var(--white);
+      border: none;
+      padding: 6px 12px;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .copy-btn:hover:not(:disabled) { opacity: 0.85; }
+    .copy-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .copy-btn.copied {
+      background: var(--mint);
+      color: var(--black);
+    }
+    .prompt-body {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      padding: 16px;
+      white-space: pre-wrap;
+      color: var(--black);
+    }
+    .prompt-body .placeholder {
+      background: var(--yellow-light);
+      border-radius: 4px;
+      padding: 1px 6px;
+      color: var(--grey);
+      font-style: italic;
+      border-bottom: 2px dashed var(--yellow);
+    }
+    .prompt-body .placeholder.filled {
+      color: var(--black);
+      font-style: normal;
+      border-bottom: none;
+      background: var(--mint-light);
+    }
+
+    /* ---- Make it yours block ---- */
+    .make-yours {
+      background: var(--light-grey);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-top: 24px;
+    }
+    .make-yours-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 12px;
+    }
+    .make-yours ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .make-yours ul li {
+      font-size: 14px;
+      line-height: 1.55;
+      padding: 6px 0 6px 16px;
+      position: relative;
+      color: var(--black);
+    }
+    .make-yours ul li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 14px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--grey);
+      opacity: 0.4;
+    }
+    .make-yours ul li strong {
+      font-weight: 600;
+    }
+
+    /* ---- Section header (verbatim from agent-use-cases.html) ---- */
+    .section-header {
+      margin-top: 72px;
+      margin-bottom: 28px;
+    }
+    .section-header-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 10px;
+    }
+    .section-header h2 {
+      font-size: clamp(28px, 4vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    .section-header p {
+      font-size: 16px;
+      color: var(--grey);
+      margin: 0;
+    }
+
+    /* ---- What happens next — 3-card grid ---- */
+    .next-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    @media (max-width: 720px) {
+      .next-grid { grid-template-columns: 1fr; }
+    }
+    .next-card {
+      background: var(--light-grey);
+      border-radius: 16px;
+      padding: 22px 24px;
+    }
+    .next-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--white);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .next-card h4 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+    .next-card p {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--grey);
+      margin: 0;
+    }
+
+    /* ---- Takeaway (verbatim from agent-use-cases.html) ---- */
+    .takeaway {
+      background: var(--yellow-light);
+      border-left: 4px solid var(--yellow);
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin-top: 28px;
+      font-size: 15px;
+    }
+    .takeaway strong {
+      display: block;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 40px 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="/party/content/" class="back-link">← Back to resources</a>
+
+    <div class="eyebrow">Day 2 · Hackathon</div>
+    <h1>Build your own agent</h1>
+    <p class="intro">Pick one of five templates, fill in the fields, and you'll have a spec prompt ready to paste into Claude Code. Two are for getting work done. Three are for making your life a little easier in ways that feel like you.</p>
+
+    <!-- How this works -->
+    <div class="how-it-works">
+      <div class="how-it-works-title">How this works</div>
+      <ol>
+        <li>Pick a template that speaks to you (you only need one — 2.5 hours goes fast).</li>
+        <li>Fill in the fields. The spec prompt below each form updates as you type.</li>
+        <li>Copy it, paste into Claude Code, and follow along as it builds your skill.</li>
+      </ol>
+    </div>
+
+    <!-- TOC -->
+    <div class="toc">
+      <div class="toc-title">Five templates</div>
+      <ol>
+        <li><a href="#meeting-prep">Meeting prep brief</a><span class="toc-tag productive">Productive</span></li>
+        <li><a href="#morning-stylist">Morning stylist</a><span class="toc-tag fun">Fun</span></li>
+        <li><a href="#friday-wrap-up">Friday wrap-up</a><span class="toc-tag productive">Productive</span></li>
+        <li><a href="#weekend-planner">Weekend vibe planner</a><span class="toc-tag fun">Fun</span></li>
+        <li><a href="#thoughtful-gifter">Thoughtful gifter</a><span class="toc-tag fun">Fun</span></li>
+      </ol>
+    </div>
+
+    <!-- TEMPLATE 1 -->
+    <section class="lesson" id="meeting-prep">
+      <div class="lesson-num">1</div>
+      <div class="lesson-title-row">
+        <h2>Meeting prep brief</h2>
+        <span class="lesson-tag productive">Productive</span>
+      </div>
+      <!-- template content here -->
+    </section>
+
+    <!-- TEMPLATE 2 -->
+    <section class="lesson" id="morning-stylist">
+      <div class="lesson-num">2</div>
+      <div class="lesson-title-row">
+        <h2>Morning stylist</h2>
+        <span class="lesson-tag fun">Fun</span>
+      </div>
+      <!-- template content here -->
+    </section>
+
+    <!-- TEMPLATE 3 -->
+    <section class="lesson" id="friday-wrap-up">
+      <div class="lesson-num">3</div>
+      <div class="lesson-title-row">
+        <h2>Friday wrap-up</h2>
+        <span class="lesson-tag productive">Productive</span>
+      </div>
+      <!-- template content here -->
+    </section>
+
+    <!-- TEMPLATE 4 -->
+    <section class="lesson" id="weekend-planner">
+      <div class="lesson-num">4</div>
+      <div class="lesson-title-row">
+        <h2>Weekend vibe planner</h2>
+        <span class="lesson-tag fun">Fun</span>
+      </div>
+      <!-- template content here -->
+    </section>
+
+    <!-- TEMPLATE 5 -->
+    <section class="lesson" id="thoughtful-gifter">
+      <div class="lesson-num">5</div>
+      <div class="lesson-title-row">
+        <h2>Thoughtful gifter</h2>
+        <span class="lesson-tag fun">Fun</span>
+      </div>
+      <!-- template content here -->
+    </section>
+
+    <!-- What happens next -->
+    <section class="section-header">
+      <div class="section-header-eyebrow">After you copy</div>
+      <h2>What happens next</h2>
+      <p>Your spec prompt is the starting point. Claude Code takes it from there.</p>
+    </section>
+
+    <div class="next-grid">
+      <div class="next-card">
+        <div class="next-num">1</div>
+        <h4>Paste into Claude Code</h4>
+        <p>Open the Claude desktop app, go to Code mode.</p>
+      </div>
+      <div class="next-card">
+        <div class="next-num">2</div>
+        <h4>Let it write the spec</h4>
+        <p>Claude Code will write a detailed spec based on the prompt. Read it and push back if anything looks off.</p>
+      </div>
+      <div class="next-card">
+        <div class="next-num">3</div>
+        <h4>Build the skill together</h4>
+        <p>Claude Code writes the skill file, connects the data sources, and helps you test. Ask for what you want changed.</p>
+      </div>
+    </div>
+
+    <div class="takeaway">
+      <strong>Pattern to notice</strong>
+      All five of these agents do the same three things — read something, decide something, write something. Once you build one, you'll start spotting candidates everywhere.
+    </div>
+
+  </div>
+
+  <script>
+    // Template JS goes here.
+  </script>
+</body>
+</html>
