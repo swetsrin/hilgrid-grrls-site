@@ -576,11 +576,38 @@
         <h3 style="font-size:17px;font-weight:700;margin:24px 0 10px;">1 · Get Google OAuth credentials (one-time)</h3>
 
         <ol style="font-size:15px;color:var(--black);margin:0 0 20px 20px;line-height:1.8;">
-          <li>Open the <a href="https://console.cloud.google.com/" target="_blank" rel="noopener" style="color:inherit;border-bottom:2px solid var(--blue);">Google Cloud Console</a>. Create a new project (or pick one you already use for side projects).</li>
-          <li>Under <em>APIs &amp; Services → Library</em>, enable the <strong>Gmail API</strong> and the <strong>Google Calendar API</strong>.</li>
-          <li>Under <em>APIs &amp; Services → Credentials</em>, click <em>Create Credentials → OAuth client ID</em>. Choose <strong>Desktop app</strong>.</li>
-          <li>Click <em>Download JSON</em>. Google gives the file a long auto-generated name like <code>client_secret_12345-abc.apps.googleusercontent.com.json</code> — we'll rename it in the next step.</li>
+          <li>
+            Open the <a href="https://console.cloud.google.com/" target="_blank" rel="noopener" style="color:inherit;border-bottom:2px solid var(--blue);">Google Cloud Console</a>. Create a new project.
+            <div style="font-size:13.5px;color:var(--grey);margin-top:4px;">Name it something you'll recognize later — <code>claude-agents</code> is a good default. You'll come back to this project any time you wire up another MCP server.</div>
+          </li>
+          <li>
+            Under <em>APIs &amp; Services → Library</em>, enable the <strong>Gmail API</strong> and the <strong>Google Calendar API</strong>.
+          </li>
+          <li>
+            Under <em>APIs &amp; Services → OAuth consent screen</em>, set up the consent flow. This is what gates the OAuth prompt you'll see in step 3 below.
+            <ul style="margin:8px 0 0 18px;font-size:13.5px;color:var(--black);line-height:1.55;">
+              <li><strong>User type:</strong> External. (Pick this even if you're the only user — Internal requires Google Workspace.)</li>
+              <li><strong>App name:</strong> "Claude Code" or "My Claude agent." This is what you'll see in the authorize dialog later, so pick something you'll trust at a glance.</li>
+              <li><strong>User support email</strong> and <strong>Developer contact email:</strong> your own email — required fields, but no one reads them for a personal project.</li>
+              <li><strong>Test users:</strong> add your own Google account. An "external" app is gated to listed test users until published, so without this you can't authorize yourself.</li>
+            </ul>
+          </li>
+          <li>
+            Under <em>APIs &amp; Services → Credentials</em>, click <em>Create Credentials → OAuth client ID</em>. Choose <strong>Desktop app</strong>.
+            <div style="font-size:13.5px;color:var(--grey);margin-top:4px;">Name the client <code>claude-mcp-desktop</code> or similar — the name is mostly internal, but it helps later when you have more than one client ID in this project.</div>
+          </li>
+          <li>
+            Click <em>Download JSON</em>. Google gives the file a long auto-generated name like <code>client_secret_12345-abc.apps.googleusercontent.com.json</code> — we'll rename it in the next step.
+          </li>
         </ol>
+
+        <div class="callback">
+          <div class="callback-label">Quick reference · what to name things</div>
+          <p style="margin-bottom:4px;"><strong>Project:</strong> <code>claude-agents</code></p>
+          <p style="margin-bottom:4px;"><strong>OAuth consent app name:</strong> <code>Claude Code</code> or <code>My Claude agent</code> (you'll see this in the authorize dialog)</p>
+          <p style="margin-bottom:4px;"><strong>OAuth client ID name:</strong> <code>claude-mcp-desktop</code></p>
+          <p>None of these names affect how the integration works — they're labels you'll see later. Pick recognizable ones now so Future You doesn't have to squint.</p>
+        </div>
 
         <p class="step-desc">Move the file into <code>~/.claude/credentials/</code> and rename it to <code>google-credentials.json</code>. This puts it alongside the rest of your Claude Code setup — your Skill lives in <code>~/.claude/skills/</code>, your sub-agent in <code>~/.claude/agents/</code>, and now your credentials sit in one predictable place under the same roof.</p>
 
