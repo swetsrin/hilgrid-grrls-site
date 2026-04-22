@@ -579,8 +579,23 @@
           <li>Open the <a href="https://console.cloud.google.com/" target="_blank" rel="noopener" style="color:inherit;border-bottom:2px solid var(--blue);">Google Cloud Console</a>. Create a new project (or pick one you already use for side projects).</li>
           <li>Under <em>APIs &amp; Services → Library</em>, enable the <strong>Gmail API</strong> and the <strong>Google Calendar API</strong>.</li>
           <li>Under <em>APIs &amp; Services → Credentials</em>, click <em>Create Credentials → OAuth client ID</em>. Choose <strong>Desktop app</strong>.</li>
-          <li>Download the JSON file. Save it somewhere you'll remember — for example <code>~/.config/claude-mcp/google-credentials.json</code>.</li>
+          <li>Click <em>Download JSON</em>. Google gives the file a long auto-generated name like <code>client_secret_12345-abc.apps.googleusercontent.com.json</code> — we'll rename it in the next step.</li>
         </ol>
+
+        <p class="step-desc">Move the file into <code>~/.claude/credentials/</code> and rename it to <code>google-credentials.json</code>. This puts it alongside the rest of your Claude Code setup — your Skill lives in <code>~/.claude/skills/</code>, your sub-agent in <code>~/.claude/agents/</code>, and now your credentials sit in one predictable place under the same roof.</p>
+
+        <div class="prompt dark">
+          <div class="prompt-header">
+            <span class="prompt-label">Terminal · one-time file setup</span>
+            <button class="copy-btn">Copy</button>
+          </div>
+          <div class="prompt-body">mkdir -p ~/.claude/credentials
+mv ~/Downloads/client_secret_*.apps.googleusercontent.com.json \
+   ~/.claude/credentials/google-credentials.json
+chmod 600 ~/.claude/credentials/google-credentials.json</div>
+        </div>
+
+        <p class="step-desc" style="font-size:14px;">The <code>mv</code> glob picks up Google's generated filename without you having to retype it. <code>chmod 600</code> locks the file so only you can read it — treat these credentials like a password.</p>
 
         <div class="gotcha">
           <div class="gotcha-label">Gotcha · managed Google accounts</div>
@@ -597,7 +612,7 @@
             <button class="copy-btn">Copy</button>
           </div>
           <div class="prompt-body">claude mcp add google -- npx -y @presto-ai/google-workspace-mcp \
-  --credentials ~/.config/claude-mcp/google-credentials.json
+  --credentials ~/.claude/credentials/google-credentials.json
 
 claude mcp list</div>
         </div>
