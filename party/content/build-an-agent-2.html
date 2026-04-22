@@ -406,6 +406,24 @@
     .debrief p { font-size: 15px; color: var(--black); margin-bottom: 10px; }
     .debrief p:last-child { margin-bottom: 0; }
 
+    /* Collapsible variant */
+    details.debrief { padding: 18px 24px; }
+    details.debrief > summary {
+      list-style: none; cursor: pointer;
+      display: flex; align-items: center; gap: 10px;
+      user-select: none;
+    }
+    details.debrief > summary::-webkit-details-marker { display: none; }
+    details.debrief > summary .debrief-label {
+      margin-bottom: 0; flex: 1;
+    }
+    details.debrief > summary .chevron {
+      width: 18px; height: 18px; flex-shrink: 0;
+      color: #b23a3a; transition: transform 0.2s ease;
+    }
+    details.debrief[open] > summary { margin-bottom: 14px; }
+    details.debrief[open] > summary .chevron { transform: rotate(180deg); }
+
     .milestone {
       background: var(--yellow-light);
       border-left: 4px solid var(--yellow);
@@ -658,8 +676,11 @@ claude mcp list</div>
 
         <p class="step-desc" style="font-size:14px;">Line 1 registers a new MCP server and names it <code>google</code> — that's the name your sub-agent will reference in Step 2 of this page. Line 2 prints the list of all registered MCP servers; you should see <code>google</code> in the output. If you see it, you're set.</p>
 
-        <div class="debrief">
-          <div class="debrief-label">Why one server, not two</div>
+        <details class="debrief">
+          <summary>
+            <span class="debrief-label">Why one server, not two</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
           <p>Google Workspace MCP is one bundled "waiter" that covers both Gmail and Calendar. That's the path we're taking — here's why it's the right call for a first agent:</p>
           <ul style="font-size:14.5px;color:var(--black);margin:10px 0 12px 18px;line-height:1.7;">
             <li><strong>One setup, one OAuth.</strong> One <code>claude mcp add</code> command, one browser authorization, one credentials file. Less to wrangle when something goes sideways.</li>
@@ -667,7 +688,7 @@ claude mcp list</div>
             <li><strong>One thing to swap later.</strong> If you want to try a different Google MCP server down the line, you replace one server, not two.</li>
           </ul>
           <p><strong>What changes if you split into two servers.</strong> You <em>could</em> register <code>gcal</code> (<code>nspady/google-calendar-mcp</code>) and <code>gmail</code> (<code>@gongrzhe/server-gmail-autoauth-mcp</code>) separately. That means two <code>claude mcp add</code> commands, two OAuth authorizations, and a sub-agent line like <code>mcpServers: [gcal, gmail]</code>. The payoff: you can give a sub-agent access to your calendar <em>without</em> giving it your inbox — the Part 1 guardrail story with actual teeth. Worth it once you're juggling multiple agents with different reach; overkill for your first one. The <a href="https://github.com/modelcontextprotocol/servers" target="_blank" rel="noopener" style="color:inherit;border-bottom:2px solid var(--coral);">MCP server directory</a> has current best options either way.</p>
-        </div>
+        </details>
 
         <h3 style="font-size:17px;font-weight:700;margin:24px 0 10px;">3 · Authorize, once</h3>
 
