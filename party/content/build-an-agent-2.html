@@ -554,7 +554,7 @@
         <div class="defn">
           <p><strong>Connector</strong> — the <em>waiter</em> for one restaurant. Gmail has its own waiter. Calendar has its own. Slack has its own. You wave one over and it handles that kitchen for you — you never go back there yourself.</p>
           <p><strong>Tool</strong> — a single thing you can <em>order</em> from the waiter. "Read my inbox." "Put this on my calendar." "Send this reply." One tool, one specific ask.</p>
-          <p><strong>MCP (Model Context Protocol)</strong> — the shared <em>training</em> every waiter goes through. It's why Claude can walk into any restaurant and order without learning a new language each time. You don't write MCP; you ask Claude Code to hire a waiter, and they already speak it.</p>
+          <p><strong>MCP (Model Context Protocol)</strong> — the shared <em>training</em> every waiter goes through. It's why Claude can walk into any restaurant and order without learning a new language each time. You don't write MCP; you hire a waiter (by running <code style="background:rgba(255,255,255,0.1);color:#d6eef7;">claude mcp add</code>) and they already speak it.</p>
         </div>
 
         <p style="margin-top:14px;">For the rest of this session we'll just say <strong>connector</strong> — the waiter for whichever restaurant we're ordering from.</p>
@@ -575,7 +575,8 @@
 
         <div class="callback" style="background:var(--blue-light);border-left-color:#1c5b7a;">
           <div class="callback-label" style="color:#1c5b7a;">Before you start · a few things we'll assume you haven't seen</div>
-          <p><strong>You won't be typing any code.</strong> Every setup task in this step is a prompt you paste into the Claude Code app. Claude handles the actual commands — making folders, moving files, wiring things up. Your job is copy, paste, and say yes when it asks whether to run something.</p>
+          <p><strong>Terminal.</strong> The Mac app where you paste commands instead of clicking buttons. <strong>To open it:</strong> press <kbd style="background:var(--white);padding:1px 6px;border-radius:4px;border:1px solid rgba(0,0,0,0.15);font-size:12px;">⌘</kbd> + <kbd style="background:var(--white);padding:1px 6px;border-radius:4px;border:1px solid rgba(0,0,0,0.15);font-size:12px;">Space</kbd>, type "Terminal," hit Enter. A dark window opens with a blinking cursor — that's where the commands below go. You'll only use Terminal twice in this whole step: once to place a file, once to register a server.</p>
+          <p><strong>You don't need to memorize anything.</strong> Every command in this step is one you copy, paste into Terminal, and hit Enter. We explain what each one does after you run it.</p>
           <p><strong>The <code>~</code> symbol.</strong> Shorthand for your home folder — the one with your Documents, Downloads, and Desktop inside. So <code>~/.claude/credentials/</code> means "a folder called <code>credentials</code>, inside a folder called <code>.claude</code>, inside your home folder."</p>
           <p><strong>Folders starting with a dot.</strong> Hidden in Finder by default — they're where apps store their settings, not files to click around in. You don't need to see <code>.claude</code> to use it. (If you ever want to peek, open Finder and press <kbd style="background:var(--white);padding:1px 6px;border-radius:4px;border:1px solid rgba(0,0,0,0.15);font-size:12px;">⌘</kbd> + <kbd style="background:var(--white);padding:1px 6px;border-radius:4px;border:1px solid rgba(0,0,0,0.15);font-size:12px;">⇧</kbd> + <kbd style="background:var(--white);padding:1px 6px;border-radius:4px;border:1px solid rgba(0,0,0,0.15);font-size:12px;">.</kbd> to reveal everything hidden.)</p>
         </div>
@@ -618,17 +619,22 @@
 
         <p class="step-desc">That JSON file landed in your Downloads folder. It needs to live somewhere Claude Code can find it — specifically <code>~/.claude/credentials/google-credentials.json</code>. That puts your credentials next to the rest of your Claude Code setup (your Skill from Part 1 lives in <code>~/.claude/skills/</code>, your sub-agent will live in <code>~/.claude/agents/</code>) — one tidy home for everything Claude Code reads.</p>
 
-        <p class="step-desc"><strong>The easiest way to do this:</strong> open Claude Code and paste this prompt into a new session. Claude will make the folder, move the file, rename it, and lock down the permissions — all the things you'd otherwise have to do by hand.</p>
+        <p class="step-desc">Open <strong>Terminal</strong> (⌘ + Space, type "Terminal," hit Enter), then paste this in and press Enter:</p>
 
-        <div class="prompt">
+        <div class="prompt dark">
           <div class="prompt-header">
-            <span class="prompt-label">Paste into Claude Code</span>
+            <span class="prompt-label">Terminal · one-time file setup</span>
             <button class="copy-btn">Copy</button>
           </div>
-          <div class="prompt-body">I just downloaded a Google OAuth credentials file to my Downloads folder. Its filename starts with "client_secret_" and ends with ".apps.googleusercontent.com.json". Create the folder ~/.claude/credentials/ if it doesn't exist, move the file into it, rename it to google-credentials.json, and set the file permissions to 600 so only I can read it. Confirm when it's done.</div>
+          <div class="prompt-body">mkdir -p ~/.claude/credentials
+mv ~/Downloads/client_secret_*.apps.googleusercontent.com.json \
+   ~/.claude/credentials/google-credentials.json
+chmod 600 ~/.claude/credentials/google-credentials.json</div>
         </div>
 
-        <p class="step-desc" style="font-size:14px;">Claude will walk through the steps and ask before it runs each one. Say yes. If it can't find a file matching the pattern, double-check your Downloads folder — the file Google gave you should start with <code>client_secret_</code>.</p>
+        <p class="step-desc" style="font-size:14px;">Three lines, three small jobs. The first creates the <code>~/.claude/credentials/</code> folder (and any folders above it that didn't exist). The second moves the file Google gave you out of Downloads and renames it to <code>google-credentials.json</code> — the <code>*</code> is a wildcard that catches Google's long auto-generated filename so you don't have to retype it. The third locks the file so only you can read it. Treat these credentials like a password.</p>
+
+        <p class="step-desc" style="font-size:14px;">If you get "no such file or directory," double-check your Downloads folder — the file Google gave you should start with <code>client_secret_</code>.</p>
 
         <div class="gotcha">
           <div class="gotcha-label">Gotcha · managed Google accounts</div>
@@ -637,19 +643,22 @@
 
         <h3 style="font-size:17px;font-weight:700;margin:24px 0 10px;">2 · Register the MCP server with Claude Code</h3>
 
-        <p class="step-desc">Now tell Claude Code about the Google "waiter" — the MCP server that will carry your orders to Gmail and Calendar. One server covers both, so you only wire up one. Paste this into Claude Code:</p>
+        <p class="step-desc">Now tell Claude Code about the Google "waiter" — the MCP server that carries your orders to Gmail and Calendar. One server covers both, so you only wire up one. Back in <strong>Terminal</strong>, paste this and press Enter:</p>
 
-        <div class="prompt">
+        <div class="prompt dark">
           <div class="prompt-header">
-            <span class="prompt-label">Paste into Claude Code</span>
+            <span class="prompt-label">Terminal</span>
             <button class="copy-btn">Copy</button>
           </div>
-          <div class="prompt-body">Register a new MCP server with Claude Code for me. Name it "google". It should use this command: npx -y @presto-ai/google-workspace-mcp --credentials ~/.claude/credentials/google-credentials.json. After you register it, list all my MCP servers so I can confirm "google" is in the list.</div>
+          <div class="prompt-body">claude mcp add google -- npx -y @presto-ai/google-workspace-mcp \
+  --credentials ~/.claude/credentials/google-credentials.json
+
+claude mcp list</div>
         </div>
 
-        <p class="step-desc" style="font-size:14px;">Claude will ask before it runs anything — say yes. When it's done it'll show you a list of registered MCP servers; <code>google</code> should be in there. That's the name your sub-agent will reference in Step 2 of this page.</p>
+        <p class="step-desc" style="font-size:14px;">Line 1 registers a new MCP server and names it <code>google</code> — that's the name your sub-agent will reference in Step 2 of this page. Line 2 prints the list of all registered MCP servers; you should see <code>google</code> in the output. If you see it, you're set.</p>
 
-        <p class="step-desc" style="font-size:14px;">Want Gmail and Calendar as two separate waiters instead of one? You'd ask Claude Code to register two servers instead of one — <code>nspady/google-calendar-mcp</code> as <code>gcal</code>, and <code>@gongrzhe/server-gmail-autoauth-mcp</code> as <code>gmail</code>. Same shape of prompt, once for each. MCP servers move fast; the <a href="https://github.com/modelcontextprotocol/servers" target="_blank" rel="noopener" style="color:inherit;border-bottom:2px solid var(--blue);">MCP server directory</a> has the current best options.</p>
+        <p class="step-desc" style="font-size:14px;">Want Gmail and Calendar as two separate waiters instead of one? Run <code>claude mcp add</code> twice — once for <code>nspady/google-calendar-mcp</code> (registered as <code>gcal</code>) and once for <code>@gongrzhe/server-gmail-autoauth-mcp</code> (registered as <code>gmail</code>). Same command shape as above. MCP servers move fast; the <a href="https://github.com/modelcontextprotocol/servers" target="_blank" rel="noopener" style="color:inherit;border-bottom:2px solid var(--blue);">MCP server directory</a> has the current best options.</p>
 
         <h3 style="font-size:17px;font-weight:700;margin:24px 0 10px;">3 · Authorize, once</h3>
 
@@ -690,7 +699,7 @@
 
         <div class="milestone">
           <div class="milestone-label">You're done when</div>
-          <p>Claude Code confirms the <code>google</code> MCP server is registered, and at least one test prompt returns real data from your Google account.</p>
+          <p><code>claude mcp list</code> shows the <code>google</code> server, and at least one test prompt returns real data from your Google account.</p>
         </div>
       </div>
     </details>
