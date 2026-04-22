@@ -573,6 +573,14 @@
 
         <p class="step-desc">Three things have to happen: get Google OAuth credentials, register the server with Claude Code, and do a one-time authorization.</p>
 
+        <div class="callback" style="background:var(--blue-light);border-left-color:#1c5b7a;">
+          <div class="callback-label" style="color:#1c5b7a;">Before you start · a few things we'll assume you haven't seen</div>
+          <p><strong>The terminal.</strong> Same app where you ran <code>claude</code> in Part 1. On a Mac: press <kbd style="background:var(--white);padding:1px 6px;border-radius:4px;border:1px solid rgba(0,0,0,0.15);font-size:12px;">⌘</kbd> + <kbd style="background:var(--white);padding:1px 6px;border-radius:4px;border:1px solid rgba(0,0,0,0.15);font-size:12px;">Space</kbd>, type "Terminal," hit Enter. A dark window opens with a blinking cursor — that's where you paste commands.</p>
+          <p><strong>The <code>~</code> symbol.</strong> Shorthand for your home folder — the one with your Documents, Downloads, and Desktop inside. So <code>~/.claude/credentials/</code> means "a folder called <code>credentials</code>, inside a folder called <code>.claude</code>, inside your home folder."</p>
+          <p><strong>Folders starting with a dot.</strong> Hidden in Finder by default — they're where apps store settings, not files to click around in. You don't need to see <code>.claude</code> to use it. (If you ever want to peek, open Finder and press <kbd style="background:var(--white);padding:1px 6px;border-radius:4px;border:1px solid rgba(0,0,0,0.15);font-size:12px;">⌘</kbd> + <kbd style="background:var(--white);padding:1px 6px;border-radius:4px;border:1px solid rgba(0,0,0,0.15);font-size:12px;">⇧</kbd> + <kbd style="background:var(--white);padding:1px 6px;border-radius:4px;border:1px solid rgba(0,0,0,0.15);font-size:12px;">.</kbd> to reveal everything hidden.)</p>
+          <p><strong>You don't have to create any folders yourself.</strong> The commands below make every folder they need. Just copy, paste, hit Enter.</p>
+        </div>
+
         <h3 style="font-size:17px;font-weight:700;margin:24px 0 10px;">1 · Get Google OAuth credentials (one-time)</h3>
 
         <ol style="font-size:15px;color:var(--black);margin:0 0 20px 20px;line-height:1.8;">
@@ -609,20 +617,35 @@
           <p>None of these names affect how the integration works — they're labels you'll see later. Pick recognizable ones now so Future You doesn't have to squint.</p>
         </div>
 
-        <p class="step-desc">Move the file into <code>~/.claude/credentials/</code> and rename it to <code>google-credentials.json</code>. This puts it alongside the rest of your Claude Code setup — your Skill lives in <code>~/.claude/skills/</code>, your sub-agent in <code>~/.claude/agents/</code>, and now your credentials sit in one predictable place under the same roof.</p>
+        <p class="step-desc">That JSON file landed in your Downloads folder. It needs to live somewhere Claude Code can find it — specifically <code>~/.claude/credentials/google-credentials.json</code>. That puts your credentials next to the rest of your Claude Code setup (your Skill from Part 1 lives in <code>~/.claude/skills/</code>, your sub-agent will live in <code>~/.claude/agents/</code>) — one tidy home for everything Claude Code reads.</p>
 
-        <div class="prompt dark">
+        <p class="step-desc"><strong>The easiest way to do this:</strong> open Claude Code (run <code>claude</code> in your terminal) and paste this prompt. Claude will make the folder, move the file, rename it, and lock down the permissions — all the things you'd otherwise do by hand.</p>
+
+        <div class="prompt">
           <div class="prompt-header">
-            <span class="prompt-label">Terminal · one-time file setup</span>
+            <span class="prompt-label">Paste into Claude Code</span>
             <button class="copy-btn">Copy</button>
           </div>
-          <div class="prompt-body">mkdir -p ~/.claude/credentials
+          <div class="prompt-body">I just downloaded a Google OAuth credentials file to my Downloads folder. Its filename starts with "client_secret_" and ends with ".apps.googleusercontent.com.json". Create the folder ~/.claude/credentials/ if it doesn't exist, move the file into it, rename it to google-credentials.json, and set the file permissions to 600 so only I can read it. Confirm when it's done.</div>
+        </div>
+
+        <p class="step-desc" style="font-size:14px;">Claude will walk through the three things and ask before it runs each one. Say yes. If it can't find a file matching the pattern, double-check your Downloads folder — the file Google gave you should start with <code>client_secret_</code>.</p>
+
+        <details style="margin:6px 0 20px;background:var(--light-grey);border-radius:10px;padding:14px 18px;">
+          <summary style="font-size:13.5px;font-weight:600;color:var(--grey);cursor:pointer;user-select:none;">Prefer to run the commands yourself? →</summary>
+          <p style="font-size:13.5px;color:var(--grey);margin:10px 0 8px;">Open your terminal and paste this. It does the same three things the prompt above asks Claude to do.</p>
+          <div class="prompt dark">
+            <div class="prompt-header">
+              <span class="prompt-label">Terminal</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <div class="prompt-body">mkdir -p ~/.claude/credentials
 mv ~/Downloads/client_secret_*.apps.googleusercontent.com.json \
    ~/.claude/credentials/google-credentials.json
 chmod 600 ~/.claude/credentials/google-credentials.json</div>
-        </div>
-
-        <p class="step-desc" style="font-size:14px;">The <code>mv</code> glob picks up Google's generated filename without you having to retype it. <code>chmod 600</code> locks the file so only you can read it — treat these credentials like a password.</p>
+          </div>
+          <p style="font-size:13px;color:var(--grey);margin-top:8px;">Line 1 creates the folder. Line 2 moves and renames the file (the <code>*</code> catches Google's long auto-generated filename). Line 3 locks the file so only you can read it.</p>
+        </details>
 
         <div class="gotcha">
           <div class="gotcha-label">Gotcha · managed Google accounts</div>
@@ -631,7 +654,9 @@ chmod 600 ~/.claude/credentials/google-credentials.json</div>
 
         <h3 style="font-size:17px;font-weight:700;margin:24px 0 10px;">2 · Register the MCP server with Claude Code</h3>
 
-        <p class="step-desc">From your terminal, point Claude Code at a Google Workspace MCP server. One server covers both Gmail and Calendar — less setup than wiring them separately.</p>
+        <p class="step-desc">This one <strong>goes in your terminal directly</strong> — not inside a Claude Code session. If you're still inside Claude Code from the file-move above, exit first (type <code>/exit</code> or close the window). You want to see your normal terminal prompt, not Claude's.</p>
+
+        <p class="step-desc">Paste this. It points Claude Code at a Google Workspace MCP server — one "waiter" that covers both Gmail and Calendar, so you only set up one.</p>
 
         <div class="prompt dark">
           <div class="prompt-header">
@@ -644,7 +669,7 @@ chmod 600 ~/.claude/credentials/google-credentials.json</div>
 claude mcp list</div>
         </div>
 
-        <p class="step-desc" style="font-size:14px;">The first command registers a new MCP server and names it <code>google</code> (that's the name you'll reference in Step 2). The second confirms it's registered.</p>
+        <p class="step-desc" style="font-size:14px;">Line 1 registers a new MCP server and names it <code>google</code> — that's the name your sub-agent will refer to in Step 2. Line 2 confirms it's registered: you should see <code>google</code> in the list that prints out.</p>
 
         <p class="step-desc" style="font-size:14px;">Want Gmail and Calendar as two separate waiters instead of one? Swap the package above for <code>nspady/google-calendar-mcp</code> (register it as <code>gcal</code>) and <code>@gongrzhe/server-gmail-autoauth-mcp</code> (register as <code>gmail</code>). Same <code>claude mcp add</code> pattern — one command per server. MCP servers move fast; check the <a href="https://github.com/modelcontextprotocol/servers" target="_blank" rel="noopener" style="color:inherit;border-bottom:2px solid var(--blue);">MCP server directory</a> for the current best option before running this in a workshop.</p>
 
